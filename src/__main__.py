@@ -6,3 +6,6 @@ import src.emitter
 
 # mic2py
 # by las-r
+
+def main():
+    pass
