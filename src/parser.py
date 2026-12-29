@@ -1,7 +1,7 @@
 import re
 from src.nodes import *
 
-# mic2py parser
+# mic2py parser (micro v1.2.3)
 # by las-r
 
 # constant lists
