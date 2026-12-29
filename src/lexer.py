@@ -1,6 +1,6 @@
 import re
 
-# micro lexer
+# mic2py lexer
 # by las-r
 
 # regex pattern

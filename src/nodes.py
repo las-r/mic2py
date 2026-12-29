@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import Any
 
-# micro nodes
+# mic2py nodes
 # by las-r
 
 # literal node

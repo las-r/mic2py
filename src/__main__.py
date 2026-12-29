@@ -4,5 +4,5 @@ import src.lexer
 import src.parser
 import src.nodes
 
-# micro
+# mic2py
 # by las-r
