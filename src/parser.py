@@ -1,5 +1,5 @@
 import re
-from micro.nodes import *
+from src.nodes import *
 
 # micro parser
 # by las-r

@@ -1,8 +1,8 @@
 import os
 import sys
-import micro.lexer
-import micro.parser
-import micro.nodes
+import src.lexer
+import src.parser
+import src.nodes
 
 # micro
 # by las-r
@@ -14,7 +14,7 @@ ANY = object()
 
 # typename helper
 def typename(x):
-    if isinstance(x, micro.nodes.Function) or callable(x): return "func"
+    if isinstance(x, src.nodes.Function) or callable(x): return "func"
     return TYPENAMES.get(type(x), type(x).__name__)
 
 # builtin decorator
@@ -79,8 +79,8 @@ def main():
     with open(file) as f:
         code = f.read()
         
-    tokens = micro.lexer.tokenize(code)
-    nodes = micro.parser.parse(tokens)
+    tokens = src.lexer.tokenize(code)
+    nodes = src.parser.parse(tokens)
     
     env = {
         "print": ibprint,
