@@ -9,3 +9,5 @@ import src.emitter
 
 def main():
     pass
+
+main()
