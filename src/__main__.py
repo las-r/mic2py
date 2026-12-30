@@ -23,7 +23,8 @@ def main():
     tokens = src.lexer.tokenize(code)
     nodes = src.parser.parse(tokens)
     out = src.emitter.Emitter(nodes).emit()
-
+    print(out)
+    
     with open(outf, "w") as f:
         f.write(out)
 
