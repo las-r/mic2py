@@ -1,5 +1,5 @@
 import re
-from src.nodes import *
+from mic2py.nodes import *
 
 # mic2py parser (micro v1.2.3)
 # by las-r

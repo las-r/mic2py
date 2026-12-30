@@ -1,8 +1,8 @@
 import pathlib
 import sys
-import src.lexer
-import src.parser
-import src.emitter
+import mic2py.lexer
+import mic2py.parser
+import mic2py.emitter
 
 # mic2py
 # by las-r
@@ -20,9 +20,9 @@ def main():
     with open(srcf) as f:
         code = f.read()
     
-    tokens = src.lexer.tokenize(code)
-    nodes = src.parser.parse(tokens)
-    out = src.emitter.Emitter(nodes).emit()
+    tokens = mic2py.lexer.tokenize(code)
+    nodes = mic2py.parser.parse(tokens)
+    out = mic2py.emitter.Emitter(nodes).emit()
     print(out)
     
     with open(outf, "w") as f:

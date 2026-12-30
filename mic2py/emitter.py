@@ -1,4 +1,4 @@
-from src.nodes import *
+from mic2py.nodes import *
 
 # mic2py emitter
 # by las-r
