@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mic2py"
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.7"
+
+[project.scripts]
+mic2py = "mic2py.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["mic2py*"]
