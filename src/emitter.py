@@ -12,7 +12,7 @@ class Emitter:
     def emitnode(self, node):
         match node:
             case LiteralNode():
-                return f"'{node.value}'" if isinstance(node.value, str) else node.value
+                return f"'{node.value}'" if isinstance(node.value, str) else str(node.value)
 
             case VariableNode():
                 return str(node.name)
@@ -68,6 +68,20 @@ class Emitter:
 
             case BreakNode():
                 return f"\n{self.ind}break"
+
+            case FunctionNode():
+                out = f"\n{self.ind}def {node.name}({', '.join(node.params)}):"
+                self.ind += "    "
+                for n in node.body:
+                    out += self.emitnode(n)
+                self.ind = self.ind[:-4]
+                return out
+
+            case CallNode():
+                return f"{node.name}({', '.join(map(self.emitnode, node.args))})"
+
+            case ReturnNode():
+                return f"\n{self.ind}return {self.emitnode(node.expr)}"
 
             case _:
                 return f"\n{self.ind}# unknown or incompatible expression"
