@@ -37,6 +37,15 @@ class Emitter:
                     return f"int({a} {node.op} {b})"
                 return f"({a} {node.op} {b})"
 
+            case ArrayNode():
+                return str([self.emitnode(x) for x in node.items])
+
+            case IndexNode():
+                return f"{self.emitnode(node.arr)}[{self.emitnode(node.idx)}]"
+
+            case IndexAssignNode():
+                return f"\n{self.ind}{self.emitnode(node.arr)}[{self.emitnode(node.idx)}] = {self.emitnode(node.val)}"
+
             case IfNode():
                 out = f"\n{self.ind}if ({self.emitnode(node.cond)}) != 0:"
                 self.ind += "    "
