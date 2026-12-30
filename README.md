@@ -1,5 +1,5 @@
 # mic2py
-A micro to Python transpiler.
+A [micro](https://github.com/las-r/micro) to Python transpiler.
 
 ## Getting Started
 ```sh
