@@ -83,7 +83,7 @@ class Emitter:
                 return f"({a} {node.op} {b})"
 
             case ArrayNode():
-                return str([self.emitnode(x) for x in node.items])
+                return f"[{', '.join(self.emitnode(x) for x in node.items)}]"
 
             case IndexNode():
                 return f"{self.emitnode(node.arr)}[{self.emitnode(node.idx)}]"
