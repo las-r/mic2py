@@ -20,6 +20,23 @@ class Emitter:
             case AssignNode():
                 return f"\n{self.ind}{node.name} = {self.emitnode(node.expr)}"
 
+            case UnaryOpNode():
+                a = self.emitnode(node.a)
+                if node.op == "!":
+                    return f"int({a} == 0)"
+                return f"{node.op}({a})"
+
+            case BinaryOpNode():
+                a = self.emitnode(node.a)
+                b = self.emitnode(node.b)
+                if node.op == "&&":
+                    return f"int({a} and {b})"
+                if node.op == "||":
+                    return f"int({a} or {b})"
+                if node.op in ("==", "!=", ">=", "<=", "<", ">"):
+                    return f"int({a} {node.op} {b})"
+                return f"({a} {node.op} {b})"
+
             case _:
                 return "\n# unknown or incompatible expression"
 
