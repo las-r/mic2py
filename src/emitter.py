@@ -92,7 +92,7 @@ class Emitter:
                 return f"\n{self.ind}{self.emitnode(node.arr)}[{self.emitnode(node.idx)}] = {self.emitnode(node.val)}"
 
             case IfNode():
-                out = f"\n{self.ind}if ({self.emitnode(node.cond)}) != 0:"
+                out = f"\n{self.ind}if {self.emitnode(node.cond)} != 0:"
                 self.ind += "    "
                 for n in node.body:
                     out += self.emitnode(n, True)
@@ -104,7 +104,7 @@ class Emitter:
                 return out
 
             case WhileNode():
-                out = f"\n{self.ind}while ({self.emitnode(node.cond)}) != 0:"
+                out = f"\n{self.ind}while {self.emitnode(node.cond)} != 0:"
                 self.ind += "    "
                 for n in node.body:
                     out += self.emitnode(n, True)
