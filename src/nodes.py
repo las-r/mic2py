@@ -1,8 +1,25 @@
 from dataclasses import dataclass
 from typing import Any
+import operator as op
 
 # mic2py nodes
 # by las-r
+
+# constants
+UNOPS = {
+    "-": op.neg, "~": op.inv,
+    "!": lambda a: int(a == 0)
+}
+BINOPS = {
+    "+": op.add, "-": op.sub, "*": op.mul, "/": op.truediv,
+    "%": op.mod, "&": op.and_, "|": op.or_, "^": op.xor,
+    "==": lambda a, b: int(a == b),
+    "!=": lambda a, b: int(a != b),
+    ">=": lambda a, b: int(a >= b),
+    "<=": lambda a, b: int(a <= b),
+    ">": lambda a, b: int(a > b),
+    "<": lambda a, b: int(a < b),
+}
 
 # literal node
 @dataclass
