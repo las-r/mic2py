@@ -23,9 +23,7 @@ def main():
     tokens = mic2py.lexer.tokenize(code)
     nodes = mic2py.parser.parse(tokens)
     out = mic2py.emitter.Emitter(nodes).emit()
+
     print(out)
-    
     with open(outf, "w") as f:
         f.write(out)
-
-main()
