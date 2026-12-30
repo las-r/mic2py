@@ -37,8 +37,31 @@ class Emitter:
                     return f"int({a} {node.op} {b})"
                 return f"({a} {node.op} {b})"
 
+            case IfNode():
+                out = f"\n{self.ind}if ({self.emitnode(node.cond)}) != 0:"
+                self.ind += "    "
+                for n in node.body:
+                    out += self.emitnode(n)
+                if node.ebody:
+                    out += f"\n{self.ind[:-4]}else:"
+                    for n in node.ebody:
+                        out += self.emitnode(n)
+                self.ind = self.ind[:-4]
+                return out
+
+            case WhileNode():
+                out = f"\n{self.ind}while ({self.emitnode(node.cond)}) != 0:"
+                self.ind += "    "
+                for n in node.body:
+                    out += self.emitnode(n)
+                self.ind = self.ind[:-4]
+                return out
+
+            case BreakNode():
+                return f"\n{self.ind}break"
+
             case _:
-                return "\n# unknown or incompatible expression"
+                return f"\n{self.ind}# unknown or incompatible expression"
 
     def emit(self):
         for node in self.nodes:
